@@ -33,8 +33,8 @@ public class CustomizationManager : MonoBehaviour
     {
         public string shirtName;
         public Sprite torsoSprite;
-        public Sprite leftArmSprite;
-        public Sprite rightArmSprite;
+        public Vector2 position;
+        public Vector2 size;
         [Min(0)] public int price = 100;
     }
 
@@ -42,12 +42,9 @@ public class CustomizationManager : MonoBehaviour
     public class PantsOption
     {
         public string pantsName;
-        public Sprite leftLegSprite;
-        public Vector2 leftLegPosition;
-        public Vector2 leftLegSize;
-        public Sprite rightLegSprite;
-        public Vector2 rightLegPosition;
-        public Vector2 rightLegSize;
+        public Sprite pantsSprite;
+        public Vector2 position;
+        public Vector2 size;
         [Min(0)] public int price = 100;
     }
 
@@ -66,6 +63,7 @@ public class CustomizationManager : MonoBehaviour
 
     public GameObject customizationPanel;
     [SerializeField] private Sprite lockSprite;
+    [SerializeField] private Sprite cardBackgroundSprite;
     [SerializeField] private Vector2 lockSize = new Vector2(30, 30);
     [SerializeField] private Vector2 lockPosition = new Vector2(30, 30);
     [SerializeField] private Vector2 priceSize = new Vector2(100, 30);
@@ -73,9 +71,32 @@ public class CustomizationManager : MonoBehaviour
     [SerializeField] private int priceFontSize = 18;
     public GameObject MainMenuPanel;
     [SerializeField] private MenuManager menuManager;
+    [SerializeField] private MenuTransitionManager transitionManager;
     public GameObject[] categoryPanels;
     public GameObject headAccessoriesPanel;
     public GameObject faceAccessoriesPanel;
+
+    [SerializeField] private Color cardColor = Color.white;
+    [SerializeField] private Image[] categoryButtonImages;
+    [SerializeField] private Image[] accessoryButtonImages;
+
+    [SerializeField]
+    private Color equippedColor =
+    new Color32(0, 229, 255, 255);
+
+    [SerializeField]
+    private Color lockedColor =
+        new Color32(255, 0, 140, 255);
+
+    [SerializeField]
+    private Color selectedCategoryColor =
+        new Color32(255, 0, 140, 255);
+
+    [SerializeField]
+    private Color normalCategoryColor =
+        Color.white;
+
+    [SerializeField] private float itemPadding = 12f;
 
     public Image accessoryImage;
     public HatOption[] hats;
@@ -88,14 +109,11 @@ public class CustomizationManager : MonoBehaviour
     public GameObject faceAccessoryButtonPrefab;
 
     public Image torsoImage;
-    public Image leftArmImage;
-    public Image rightArmImage;
     public ShirtOption[] shirts;
     public Transform shirtGrid;
     public GameObject shirtButtonPrefab;
 
-    public Image leftLegImage;
-    public Image rightLegImage;
+    public Image pantsImage;
     public PantsOption[] pants;
     public Transform pantsGrid;
     public GameObject pantsButtonPrefab;
@@ -163,13 +181,32 @@ public class CustomizationManager : MonoBehaviour
     {
         bool unlocked = PlayerData.IsClothingUnlocked(category, index);
 
-        Image image = button.GetComponent<Image>();
+        bool equipped = unlocked &&
+            PlayerData.GetEquippedClothing(category) == index;
 
-        if (image != null)
+        Image background = button.GetComponent<Image>();
+
+        if (background != null)
         {
-            image.color = unlocked
-                ? Color.white
-                : new Color(0.55f, 0.55f, 0.55f, 1f);
+            background.color = equipped
+                ? equippedColor
+                : unlocked
+                    ? cardColor
+                    : lockedColor;
+        }
+
+        Transform iconTransform = button.transform.Find("ItemIcon");
+
+        if (iconTransform != null)
+        {
+            Image image = iconTransform.GetComponent<Image>();
+
+            if (image != null)
+            {
+                image.color = unlocked
+                    ? Color.white
+                    : new Color(0.55f, 0.55f, 0.55f, 1f);
+            }
         }
 
         Transform lockTransform = button.transform.Find("LockIcon");
@@ -218,9 +255,34 @@ public class CustomizationManager : MonoBehaviour
 
         if (buttonImage != null)
         {
-            buttonImage.sprite = sprite;
-            buttonImage.preserveAspect = true;
+            buttonImage.sprite = cardBackgroundSprite;
+            buttonImage.color = cardColor;
+            buttonImage.preserveAspect = false;
+            buttonImage.type = Image.Type.Simple;
         }
+
+        GameObject iconObject = new GameObject(
+            "ItemIcon",
+            typeof(RectTransform),
+            typeof(CanvasRenderer),
+            typeof(Image)
+        );
+
+        iconObject.transform.SetParent(button.transform, false);
+
+        RectTransform iconRect = iconObject.GetComponent<RectTransform>();
+
+        iconRect.anchorMin = Vector2.zero;
+        iconRect.anchorMax = Vector2.one;
+
+        iconRect.offsetMin = new Vector2(itemPadding, itemPadding);
+        iconRect.offsetMax = new Vector2(-itemPadding, -itemPadding);
+
+        Image iconImage = iconObject.GetComponent<Image>();
+
+        iconImage.sprite = sprite;
+        iconImage.preserveAspect = true;
+        iconImage.raycastTarget = false;
 
         GameObject lockObject = new GameObject(
         "LockIcon",
@@ -265,7 +327,9 @@ public class CustomizationManager : MonoBehaviour
 
         TextMeshProUGUI priceText = priceObject.GetComponent<TextMeshProUGUI>();
 
-        priceText.text = price.ToString() + " moedas";
+        priceText.text = price == 0
+            ? "GRÁTIS"
+            : price.ToString() + " MOEDAS";
         priceText.fontSize = priceFontSize;
         priceText.alignment = TextAlignmentOptions.Center;
         priceText.color = Color.white;
@@ -290,14 +354,12 @@ public class CustomizationManager : MonoBehaviour
 
     public void OpenCustomization()
     {
-        customizationPanel.SetActive(true);
-        MainMenuPanel.SetActive(false);
+        transitionManager.OpenCustomization();
     }
 
     public void CloseCustomization()
     {
-        customizationPanel.SetActive(false);
-        MainMenuPanel.SetActive(true);
+        transitionManager.CloseCustomization();
     }
 
     public void SelectCategory(int categoryIndex)
@@ -313,12 +375,32 @@ public class CustomizationManager : MonoBehaviour
         {
             categoryPanels[i].SetActive(i == currentCategory);
         }
+
+        UpdateCategoryColors(categoryButtonImages, categoryIndex);
     }
 
     public void SelectAccessoryCategory(int categoryIndex)
     {
         headAccessoriesPanel.SetActive(categoryIndex == 0);
         faceAccessoriesPanel.SetActive(categoryIndex == 1);
+
+        UpdateCategoryColors(accessoryButtonImages, categoryIndex);
+    }
+
+    private void UpdateCategoryColors(Image[] images, int selectedIndex)
+    {
+        if (images == null)
+            return;
+
+        for (int i = 0; i < images.Length; i++)
+        {
+            if (images[i] == null)
+                continue;
+
+            images[i].color = i == selectedIndex
+                ? selectedCategoryColor
+                : normalCategoryColor;
+        }
     }
 
     private void GenerateHatButtons()
@@ -462,25 +544,19 @@ public class CustomizationManager : MonoBehaviour
 
     private void ApplyShirt(int index)
     {
+        if (torsoImage == null)
+            return;
+
         ShirtOption selectedShirt = shirts[index];
 
-        if (torsoImage != null)
-        {
-            torsoImage.sprite = selectedShirt.torsoSprite;
-            torsoImage.enabled = true;
-        }
+        torsoImage.sprite = selectedShirt.torsoSprite;
+        torsoImage.enabled = true;
 
-        if (leftArmImage != null)
-        {
-            leftArmImage.sprite = selectedShirt.leftArmSprite;
-            leftArmImage.enabled = true;
-        }
+        torsoImage.rectTransform.anchoredPosition =
+            selectedShirt.position;
 
-        if (rightArmImage != null)
-        {
-            rightArmImage.sprite = selectedShirt.rightArmSprite;
-            rightArmImage.enabled = true;
-        }
+        torsoImage.rectTransform.sizeDelta =
+            selectedShirt.size;
     }
 
     private void GeneratePantsButtons()
@@ -494,7 +570,7 @@ public class CustomizationManager : MonoBehaviour
             CreateItemButton(
                 pantsGrid,
                 pantsButtonPrefab,
-                pants[i].leftLegSprite,
+                pants[i].pantsSprite,
                 "Pants",
                 index,
                 pants[i].price,
@@ -519,31 +595,19 @@ public class CustomizationManager : MonoBehaviour
 
     private void ApplyPants(int index)
     {
+        if (pantsImage == null)
+            return;
+
         PantsOption selectedPants = pants[index];
 
-        if (leftLegImage != null)
-        {
-            leftLegImage.sprite = selectedPants.leftLegSprite;
-            leftLegImage.enabled = true;
+        pantsImage.sprite = selectedPants.pantsSprite;
+        pantsImage.enabled = true;
 
-            leftLegImage.rectTransform.anchoredPosition =
-                selectedPants.leftLegPosition;
+        pantsImage.rectTransform.anchoredPosition =
+            selectedPants.position;
 
-            leftLegImage.rectTransform.sizeDelta =
-                selectedPants.leftLegSize;
-        }
-
-        if (rightLegImage != null)
-        {
-            rightLegImage.sprite = selectedPants.rightLegSprite;
-            rightLegImage.enabled = true;
-
-            rightLegImage.rectTransform.anchoredPosition =
-                selectedPants.rightLegPosition;
-
-            rightLegImage.rectTransform.sizeDelta =
-                selectedPants.rightLegSize;
-        }
+        pantsImage.rectTransform.sizeDelta =
+            selectedPants.size;
     }
 
     private void GenerateShoeButtons()

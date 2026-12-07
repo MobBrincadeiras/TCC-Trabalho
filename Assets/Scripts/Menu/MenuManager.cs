@@ -3,20 +3,27 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
+using UnityEngine.UI;
 
 public class MenuManager : MonoBehaviour
 {
-    [SerializeField] private string SceneDoJogo;
+    [SerializeField] private string PongScene;
+    [SerializeField] private string ShooterScene;
 
     [SerializeField] private GameObject PlayPainel;
     [SerializeField] private GameObject MenuPainel;
     [SerializeField] private GameObject ConfigPainel;
     [SerializeField] private GameObject MascotObject;
 
+    [SerializeField] private MenuTransitionManager transitionManager;
+
     [SerializeField] private TMP_Text MoneyText;
-    [SerializeField] private TMP_Text LevelText;
-    [SerializeField] private TMP_Text ExpText;
-    [SerializeField] private TMP_Text RecordText;
+    [SerializeField] private TMP_Text pongRecordText;
+    [SerializeField] private TMP_Text shooterRecordText;
+    [SerializeField] private TMP_Text tapperRecordText;
+    [SerializeField] private TMP_Text graffitiRecordText;
+    [SerializeField] private TMP_Text froggerRecordText;
+
 
     private void Start()
     {
@@ -28,50 +35,92 @@ public class MenuManager : MonoBehaviour
 
         MoneyText.text = PlayerData.Money.ToString();
 
-        LevelText.text = "Nível " + PlayerData.Level;
+        pongRecordText.text = "Recorde: " + PlayerData.PongRecord;
 
-        ExpText.text = PlayerData.Experience + " / " +
-                       PlayerData.ExperienceToNextLevel + " XP";
+        shooterRecordText.text = "Recorde: " + PlayerData.ShooterRecord.ToString();
 
-        RecordText.text = "Recorde: " + PlayerData.PongRecord;
+        tapperRecordText.text = "Recorde: " + PlayerData.TapperRecord.ToString();
+
+        graffitiRecordText.text = "Recorde: " + PlayerData.GraffitiRecord.ToString();
+
+        froggerRecordText.text = "Recorde: " + PlayerData.FroggerRecord.ToString();
+
     }
 
     public void StartPong()
     {
-        SceneManager.LoadScene(SceneDoJogo);
+        PlayerData.SaveExpSnapshot();
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(PongScene);
+    }
+
+    public void StartShooter()
+    {
+        PlayerData.SaveExpSnapshot();
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(ShooterScene);
+    }
+
+    public void StartTapper()
+    {
+        PlayerData.SaveExpSnapshot();
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("DripShop");
+    }
+
+    public void StartGraffiti()
+    {
+        PlayerData.SaveExpSnapshot();
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Graffiti");
+    }
+
+    public void StartFrogger()
+    {
+        PlayerData.SaveExpSnapshot();
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("StreetHopper");
     }
 
     public void OpenConfig()
     {
-        MenuPainel.SetActive(false);
-        MascotObject.SetActive(false);
-        ConfigPainel.SetActive(true);
+        transitionManager.OpenConfig();
     }
 
     public void CloseConfig()
     {
-        MenuPainel.SetActive(true);
-        MascotObject.SetActive(true);
-        ConfigPainel.SetActive(false);
+        transitionManager.CloseConfig();
     }
 
     public void OpenPlay()
     {
-        MenuPainel.SetActive(false);
-        MascotObject.SetActive(false);
-        PlayPainel.SetActive(true);
+        transitionManager.OpenPlay();
     }
 
     public void ClosePlay()
     {
-        MenuPainel.SetActive(true);
-        MascotObject.SetActive(true);
-        PlayPainel.SetActive(false);
+        transitionManager.ClosePlay();
     }
 
     public void ExitGame()
     {
         Debug.Log("sair");
         Application.Quit();
+    }
+
+    public void ResetProgress()
+    {
+        PlayerData.ResetProgress();
+
+        Time.timeScale = 1f;
+
+        SceneManager.LoadScene(
+            SceneManager.GetActiveScene().name
+        );
     }
 }

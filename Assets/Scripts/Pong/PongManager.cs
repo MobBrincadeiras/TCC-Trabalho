@@ -11,6 +11,9 @@ public class PongManager : MonoBehaviour
     public GameObject gameOverPanel;
     public GameObject ball;
     public GameObject middleBar;
+    public GameObject playerObject;
+    public GameObject enemyObject;
+    public GameObject ScoreDesign;
 
     public TMP_Text finalScoreText;
     public TMP_Text recordText;
@@ -24,7 +27,6 @@ public class PongManager : MonoBehaviour
 
     void Start()
     {
-        Time.timeScale = 1f;
         gameEnded = false;
 
         gameOverPanel.SetActive(false);
@@ -46,14 +48,17 @@ public class PongManager : MonoBehaviour
         PlayerData.AddMoney(moneyEarned);
         PlayerData.AddExperience(expEarned);
 
-        finalScoreText.text = "Pontuação: " + score.ToString();
+        finalScoreText.text = score.ToString();
         recordText.text = "Recorde: " + PlayerData.PongRecord.ToString();
-        moneyText.text = "Dinheiro: +" + moneyEarned;
-        expText.text = "+" + expEarned + " XP";
+        moneyText.text = "+" + moneyEarned;
+        expText.text = "+" + expEarned;
 
         gameOverPanel.SetActive(true);
         ball.SetActive(false);
         middleBar.SetActive(false);
+        ScoreDesign.SetActive(false);
+        playerObject.SetActive(false);
+        enemyObject.SetActive(false);
 
         Time.timeScale = 0f;
     }

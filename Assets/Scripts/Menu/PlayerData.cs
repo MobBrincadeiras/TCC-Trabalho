@@ -9,8 +9,19 @@ public static class PlayerData
     private const string EXP_KEY = "PlayerEXP";
     private const string TOTAL_EXP_KEY = "PlayerTotalEXP";
     private const string PONG_RECORD_KEY = "PongRecord";
+    private const string SHOOTER_RECORD_KEY = "ShooterRecord";
+    private const string TAPPER_RECORD_KEY = "TapperRecord";
+    private const string GRAFFITI_RECORD_KEY = "GraffitiRecord";
+    private const string FROGGER_RECORD_KEY = "FroggerRecord";
 
-    #if !UNITY_EDITOR
+    public static int PreviousExperience { get; private set; }
+
+    public static int PreviousLevel { get; private set; }
+
+    public static bool HasPendingExpAnimation { get; private set; }
+
+
+#if !UNITY_EDITOR
     private static readonly Dictionary<string, int> temporaryData = new Dictionary<string, int>();
     #endif
 
@@ -44,6 +55,14 @@ public static class PlayerData
     public static int TotalExperience => GetData(TOTAL_EXP_KEY, 0);
 
     public static int PongRecord => GetData(PONG_RECORD_KEY, 0);
+
+    public static int ShooterRecord => GetData(SHOOTER_RECORD_KEY, 0);
+
+    public static int TapperRecord => GetData(TAPPER_RECORD_KEY, 0);
+
+    public static int GraffitiRecord => GetData(GRAFFITI_RECORD_KEY, 0);
+
+    public static int FroggerRecord => GetData(FROGGER_RECORD_KEY, 0);
 
     public static int ExperienceToNextLevel =>
         100 + (Level - 1) * 50;
@@ -117,5 +136,64 @@ public static class PlayerData
         {
             SetData(PONG_RECORD_KEY, score);
         }
+    }
+
+    public static void UpdateShooterRecord(int score)
+    {
+        if (score > ShooterRecord)
+        {
+            SetData(SHOOTER_RECORD_KEY, score);
+        }
+    }
+
+    public static void UpdateTapperRecord(int score)
+    {
+        if (score > TapperRecord)
+        {
+            SetData(TAPPER_RECORD_KEY, score);
+        }
+    }
+
+    public static void UpdateGraffitiRecord(int score)
+    {
+        if (score > GraffitiRecord)
+        {
+            SetData(GRAFFITI_RECORD_KEY, score);
+        }
+    }
+
+    public static void UpdateFroggerRecord(int score)
+    {
+        if (score > FroggerRecord)
+        {
+            SetData(FROGGER_RECORD_KEY, score);
+        }
+    }
+
+    public static void SaveExpSnapshot()
+    {
+        PreviousExperience = Experience;
+        PreviousLevel = Level;
+
+        HasPendingExpAnimation = true;
+    }
+
+    public static void FinishExpAnimation()
+    {
+        HasPendingExpAnimation = false;
+    }
+
+    public static void ResetProgress()
+    {
+        #if UNITY_EDITOR
+        PlayerPrefs.DeleteAll();
+        PlayerPrefs.Save();
+        #else
+        temporaryData.Clear();
+        #endif
+
+        PreviousExperience = 0;
+        PreviousLevel = 1;
+        HasPendingExpAnimation = false;
     }
 }

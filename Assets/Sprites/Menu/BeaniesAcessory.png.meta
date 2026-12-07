@@ -1,0 +1,210 @@
+fileFormatVersion: 2
+guid: 7e4285b8e9981e8449cb6dda78ee8486
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BeaniesAcessory_1
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 281
+        width: 540
+        height: 507
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1805dbeb016027e4d8a2a944aa89d59a
+      internalID: -1557941426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BeaniesAcessory_2
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 281
+        width: 540
+        height: 507
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d202f0dd3b003234cbb84c0ac2ab4f92
+      internalID: -2140006630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      BeaniesAcessory_1: -1557941426
+      BeaniesAcessory_10: 497729166
+      BeaniesAcessory_11: 1557208989
+      BeaniesAcessory_12: 280701223
+      BeaniesAcessory_13: -630663001
+      BeaniesAcessory_14: -1559735456
+      BeaniesAcessory_15: -599751815
+      BeaniesAcessory_16: 234089392
+      BeaniesAcessory_17: -1677462683
+      BeaniesAcessory_18: 686093116
+      BeaniesAcessory_19: 1793593013
+      BeaniesAcessory_2: -2140006630
+      BeaniesAcessory_20: 1976391041
+      BeaniesAcessory_21: 253728112
+      BeaniesAcessory_22: 1771475068
+      BeaniesAcessory_23: 482909036
+      BeaniesAcessory_24: 1278896774
+      BeaniesAcessory_25: 1309207389
+      BeaniesAcessory_26: -386765538
+      BeaniesAcessory_27: 120500637
+      BeaniesAcessory_28: 1668510416
+      BeaniesAcessory_29: 791870575
+      BeaniesAcessory_3: 236600686
+      BeaniesAcessory_30: 214961851
+      BeaniesAcessory_31: -6059768
+      BeaniesAcessory_32: 1896308392
+      BeaniesAcessory_33: 1726140972
+      BeaniesAcessory_34: 1159738105
+      BeaniesAcessory_35: -1239606595
+      BeaniesAcessory_36: 307300981
+      BeaniesAcessory_37: 491833905
+      BeaniesAcessory_38: 1140535967
+      BeaniesAcessory_39: 1911955517
+      BeaniesAcessory_4: -2034824151
+      BeaniesAcessory_40: -1773464979
+      BeaniesAcessory_41: 1338907738
+      BeaniesAcessory_42: -1521875194
+      BeaniesAcessory_43: 238252486
+      BeaniesAcessory_44: 364191370
+      BeaniesAcessory_45: -1466296359
+      BeaniesAcessory_46: 253864645
+      BeaniesAcessory_47: 1294556963
+      BeaniesAcessory_48: 758883445
+      BeaniesAcessory_49: 314135289
+      BeaniesAcessory_50: -1790739108
+      BeaniesAcessory_51: -607855210
+      BeaniesAcessory_52: 1786579247
+      BeaniesAcessory_53: 1416461146
+      BeaniesAcessory_54: 411821070
+      BeaniesAcessory_55: 897666767
+      BeaniesAcessory_6: -947002610
+      BeaniesAcessory_7: 341603281
+      BeaniesAcessory_8: -1002111042
+      BeaniesAcessory_9: -964217112
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

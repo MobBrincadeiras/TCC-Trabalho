@@ -11,4 +11,16 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/PongGame.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02
+  - enabled: 1
+    path: Assets/Scenes/NeonShooter.unity
+    guid: 246042ca7cfeea249b667027e570975a
+  - enabled: 1
+    path: Assets/Scenes/DripShop.unity
+    guid: dfbbe02b8da98d141bd495ea394c7fa5
+  - enabled: 1
+    path: Assets/Scenes/Graffiti.unity
+    guid: a9aee657a5bfa374e90fa34a06dec732
+  - enabled: 1
+    path: Assets/Scenes/StreetHopper.unity
+    guid: 5a9e84b9328396a48889f5b109543208
   m_configObjects: {}
